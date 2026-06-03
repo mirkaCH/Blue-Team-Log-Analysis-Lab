@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Simple Blue Team log analysis script for simulated CSV logs.
+
+This script is intentionally simple and portfolio-friendly. It searches for
+common suspicious PowerShell and endpoint indicators in Windows process logs.
+"""
+from pathlib import Path
+import csv
+
+DATA = Path(__file__).resolve().parents[1] / "data" / "windows_event_logs.csv"
+
+SUSPICIOUS_KEYWORDS = [
+    "EncodedCommand",
+    "ExecutionPolicy Bypass",
+    "certutil",
+    "urlcache",
+    "AppData\\Local\\Temp",
+    "OUTLOOK.EXE",
+]
+
+def is_suspicious(row):
+    haystack = " ".join(str(row.get(k, "")) for k in row.keys()).lower()
+    return any(keyword.lower() in haystack for keyword in SUSPICIOUS_KEYWORDS)
+
+
+def main():
+    with DATA.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    findings = [row for row in rows if is_suspicious(row)]
+
+    print("Blue Team Log Analysis Lab - Suspicious Event Review")
+    print("=" * 62)
+    print(f"Input file: {DATA}")
+    print(f"Total events reviewed: {len(rows)}")
+    print(f"Suspicious events found: {len(findings)}")
+    print()
+
+    for idx, row in enumerate(findings, start=1):
+        print(f"Finding {idx}")
+        print(f"  Time: {row['timestamp']}")
+        print(f"  Host: {row['hostname']}")
+        print(f"  User: {row['user']}")
+        print(f"  Event ID: {row['event_id']}")
+        print(f"  Parent process: {row['parent_process']}")
+        print(f"  Process: {row['process_name']}")
+        print(f"  Command line: {row['command_line']}")
+        print(f"  Severity: {row['severity']}")
+        print(f"  Notes: {row['notes']}")
+        print("-" * 62)
+
+    print("Recommended next steps:")
+    print("- Validate whether the activity was authorised.")
+    print("- Preserve endpoint logs and related artifacts.")
+    print("- Review network connections and downloaded files.")
+    print("- Escalate to SOC if suspicious activity is confirmed.")
+
+if __name__ == "__main__":
+    main()

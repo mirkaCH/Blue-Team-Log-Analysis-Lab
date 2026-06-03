@@ -1,0 +1,11 @@
+# Timeline
+
+| Time UTC | Event |
+|---|---|
+| 07:58:12 | Benign PowerShell activity on HR endpoint |
+| 08:14:44 | PowerShell launched by Outlook on WIN-MKT-024 |
+| 08:15:02 | PowerShell contacted suspicious external domain |
+| 08:15:09 | certutil attempted to download `update.exe` |
+| 08:15:40 | `update.exe` executed from Temp directory |
+| 08:16:14 | Follow-on discovery command observed |
+| 08:18:20 | Suspicious outbound connection from `update.exe` blocked |

@@ -1,0 +1,5 @@
+# Executive Summary
+
+This Blue Team Log Analysis Lab demonstrates how to investigate suspicious PowerShell activity using simulated endpoint logs.
+
+The project identifies a suspicious process chain, reviews Windows Event ID 4688 data, extracts IOCs, maps the behaviour to MITRE ATT&CK, and documents recommended containment and escalation steps.

@@ -1,0 +1,42 @@
+# Investigation Steps
+
+## Step 1 - Review the Alert
+
+The alert indicates suspicious PowerShell execution on endpoint `WIN-MKT-024`.
+
+## Step 2 - Identify the Affected Host and User
+
+- Host: `WIN-MKT-024`
+- User: `marketing_user`
+
+## Step 3 - Review Process Creation
+
+The key telemetry is Windows Event ID `4688`, which records process creation events.
+
+Suspicious process chain:
+
+```text
+OUTLOOK.EXE -> powershell.exe -> certutil.exe -> update.exe
+```
+
+## Step 4 - Analyse the Command Line
+
+PowerShell was launched with suspicious arguments:
+
+- `-NoProfile`
+- `-ExecutionPolicy Bypass`
+- `-EncodedCommand`
+
+These are commonly seen in malicious or suspicious activity because they can hide commands and bypass restrictions.
+
+## Step 5 - Review Download Activity
+
+`certutil.exe` attempted to download a file from a simulated suspicious domain.
+
+## Step 6 - Extract IOCs
+
+The investigation identifies a suspicious domain, suspicious file path, suspicious executable name, IP addresses, and process chain.
+
+## Step 7 - Recommend Escalation
+
+The case should be escalated to SOC because the activity may indicate phishing-led endpoint compromise.

